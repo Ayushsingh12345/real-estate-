@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivas – Find a home you’ll actually want to live in</title>
+<meta name="description" content="Browse verified flats, villas and plots. Talk to a local advisor, not a call centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Nivas</a>
+  <nav>
+    <a href="#listings">Properties</a>
+    <a href="#why">Why Nivas</a>
+    <a href="#contact" class="btn btn-small">Talk to an advisor</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Ghar wahi, jahan subah ki dhoop seedhi aati ho.</h1>
+      <p>Verified flats, villas and plots across India’s growing cities. Every listing is visited by our team before it goes live.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="block b1"></div><div class="block b2"></div><div class="block b3"></div><div class="sun"></div>
+    </div>
+    <form class="search" id="filters" aria-label="Search properties">
+      <label>City<input type="text" id="f-city" placeholder="e.g. Noida, Pune"></label>
+      <label>Type
+        <select id="f-type"><option value="">All types</option><option>Apartment</option><option>Villa</option><option>Plot</option></select>
+      </label>
+      <label>Bedrooms
+        <select id="f-bhk"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+      </label>
+      <label>Max budget
+        <select id="f-budget"><option value="">No limit</option><option value="5000000">₹50 Lakh</option><option value="10000000">₹1 Cr</option><option value="20000000">₹2 Cr</option><option value="50000000">₹5 Cr</option></select>
+      </label>
+      <button class="btn" type="submit">Show homes</button>
+    </form>
+  </section>
+
+  <section class="listings" id="listings">
+    <div class="section-head">
+      <h2>Homes open for visits</h2>
+      <p id="count" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="why" id="why">
+    <h2>What we check before you visit</h2>
+    <div class="why-grid">
+      <div><h3>Papers first</h3><p>Title, RERA registration and society NOC are verified before a listing is published.</p></div>
+      <div><h3>Seen in person</h3><p>Our team visits each property and photographs it as it is today, not as the brochure promised.</p></div>
+      <div><h3>One advisor</h3><p>You get one local advisor from first call to registry, and a clear cost sheet with no surprise charges.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Tell us what you’re looking for</h2>
+      <p>Share your budget and city. An advisor will call you within one working day.</p>
+    </div>
+    <form id="lead-form" class="lead">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" autocomplete="tel"></label>
+      <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="3" placeholder="2 BHK in Noida under ₹80 Lakh"></textarea></label>
+      <input type="hidden" name="property_id">
+      <button class="btn" type="submit">Request a call back</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot"><span>© <span id="yr"></span> Nivas Realty</span><span>Listings are subject to availability.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
